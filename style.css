@@ -1,0 +1,496 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #EBD9F5;
+    font-family: Arial, sans-serif;
+}
+
+.invitacion {
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.pantalla {
+    width: 100%;
+    position: relative;
+    line-height: 0;
+}
+
+.pantalla img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* FUENTE DEL CONTADOR */
+
+@font-face {
+    font-family: 'SephoraHayden';
+    src: url('./assets/SephoraHayden.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+/* CONTADOR */
+
+.bienvenida {
+    position: relative;
+}
+
+.contador {
+    position: absolute;
+    left: 50%;
+    top: 67.5788%;
+    transform: translateX(-50%);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+
+    width: max-content;
+    max-width: 100%;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+
+    color: #E8D09A;
+    text-align: center;
+    z-index: 5;
+    cursor: default;
+    line-height: normal;
+
+    --numero-size: 82px;
+    --etiqueta-size: 12px;
+}
+
+.tiempo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 48px;
+}
+
+.tiempo span {
+    font-family: 'SephoraHayden', cursive;
+    font-size: var(--numero-size);
+    font-weight: normal;
+    color: #E8D09A;
+    line-height: 1.1;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.tiempo small {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: var(--etiqueta-size);
+    font-weight: 500;
+    letter-spacing: 2px;
+    color: #E8D09A;
+    margin-top: 5px;
+}
+
+/* BOTONES INVISIBLES */
+
+.boton-maps,
+.boton-whatsapp,
+.boton-album-subir,
+.boton-album-galeria,
+.boton-alias,
+.boton-pinterest {
+    position: absolute;
+    display: block;
+    z-index: 10;
+    cursor: pointer;
+    background: transparent;
+    border: none;
+}
+
+/* GOOGLE MAPS */
+
+.boton-maps {
+    left: 17.2%;
+    top: 76.4149%;
+    width: 66%;
+    height: 7.5%;
+}
+
+/* WHATSAPP */
+
+.boton-whatsapp {
+    left: 15%;
+    top: 71.4622%;
+    width: 71%;
+    height: 7.5%;
+}
+
+/* ÁLBUM DE RECUERDOS */
+
+.boton-album-subir {
+    width: 70%;
+    height: 8.5%;
+    top: 65.4965%;
+    left: 15.8%;
+}
+
+.boton-album-galeria {
+    width: 70%;
+    height: 8.5%;
+    top: 77.0727%;
+    left: 15.2%;
+}
+
+/* REGALOS - COPIAR ALIAS */
+
+.boton-alias {
+    width: 70%;
+    height: 8%;
+    top: 50%;
+    left: 15%;
+}
+
+/* REGALOS - PINTEREST */
+
+.boton-pinterest {
+    width: 70%;
+    height: 8%;
+    top: 75%;
+    left: 15%;
+}
+
+/* MENSAJE DE ALIAS COPIADO */
+
+.mensaje-alias {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 12px 24px;
+    background: #76518E;
+    color: #FFFFFF;
+    border: 1px solid #D8B65C;
+    border-radius: 25px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    line-height: normal;
+    text-align: center;
+    white-space: nowrap;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.15);
+    z-index: 2000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.mensaje-alias.visible {
+    opacity: 1;
+}
+
+/* MODO EDICIÓN */
+
+#modoEdicion {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    z-index: 1000;
+    padding: 10px 16px;
+    border: 1px solid #D8B65C;
+    border-radius: 20px;
+    background: #76518E;
+    color: #F5E3B5;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+#panelTamanos {
+    display: none;
+    position: fixed;
+    top: 60px;
+    right: 15px;
+    z-index: 1001;
+    width: 210px;
+    padding: 14px;
+    border: 1px solid #D8B65C;
+    border-radius: 10px;
+    background: #76518E;
+    color: #F5E3B5;
+    font-family: Arial, sans-serif;
+    line-height: normal;
+}
+
+#panelTamanos label {
+    display: block;
+    font-size: 12px;
+    margin: 10px 0 5px;
+}
+
+#panelTamanos input {
+    width: 100%;
+    accent-color: #D8B65C;
+}
+
+#panelTamanos strong {
+    font-size: 13px;
+}
+
+body.editando #contador {
+    cursor: grab;
+    outline: 1px dashed #76518E;
+    outline-offset: 5px;
+    touch-action: none;
+}
+
+body.editando #contador:active {
+    cursor: grabbing;
+}
+
+body.editando .boton-maps,
+body.editando .boton-whatsapp,
+body.editando .boton-album-subir,
+body.editando .boton-album-galeria,
+body.editando .boton-alias,
+body.editando .boton-pinterest {
+    outline: 2px dashed #76518E;
+    background: rgba(118, 81, 142, 0.20);
+    touch-action: none;
+}
+
+/* AJUSTES PARA CELULARES */
+
+@media screen and (max-width: 400px) {
+    .contador {
+        left: 50%;
+        transform: translateX(-50%);
+        gap: 15px;
+    }
+
+    .contador .tiempo span {
+        font-size: 72px !important;
+    }
+
+    .contador .tiempo small {
+        font-size: 14px !important;
+        letter-spacing: 1.5px;
+    }
+}
+
+/* FLECHAS DORADAS METÁLICAS */
+
+.flechas {
+    position: absolute;
+    bottom: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    z-index: 30;
+    pointer-events: none;
+    animation: bajarFlechas 1.5s ease-in-out infinite;
+}
+
+.flechas span {
+    display: block;
+    width: 42px;
+    height: 26px;
+    border: none;
+    transform: none;
+
+    background: linear-gradient(
+        135deg,
+        #A67C35 0%,
+        #E8BD59 22%,
+        #FFF4B5 40%,
+        #EBC66A 55%,
+        #AD8134 75%,
+        #F9DF83 100%
+    );
+
+    clip-path: polygon(
+        10% 0%,
+        50% 65%,
+        90% 0%,
+        100% 22%,
+        50% 100%,
+        0% 22%
+    );
+}
+
+@keyframes bajarFlechas {
+    0%, 100% {
+        translate: 0 0;
+    }
+
+    50% {
+        translate: 0 7px;
+    }
+}
+
+/* POLVO DE HADAS EN LA UNIÓN */
+
+.polvo-union {
+    position: absolute;
+    bottom: -80px;
+    left: 0;
+    width: 100%;
+    height: 160px;
+    z-index: 12;
+    pointer-events: none;
+    overflow: visible;
+}
+
+.polvo-union .textura-hadas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    display: block;
+    opacity: 0.85;
+filter: saturate(0.80) contrast(1.08);
+
+    mask-image: linear-gradient(
+        to right,
+        black 0%,
+        black 20%,
+        transparent 46%,
+        transparent 54%,
+        black 80%,
+        black 100%
+    );
+}
+/* ACABADO DEL CONTADOR - UMA */
+
+.tiempo span {
+    background: linear-gradient(
+        to bottom,
+        #9670B0 0%,
+        #76518E 50%,
+        #59366F 100%
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    text-shadow: none;
+}
+
+.tiempo small {
+    color: #997339;
+    font-weight: 600;
+    letter-spacing: 2px;
+    margin-top: 5px;
+}/* TAMAÑO DEL CONTADOR */
+
+.contador {
+    --numero-size: 85px;
+    --etiqueta-size: 15px;
+    gap: 14px;
+}
+
+.contador .tiempo span {
+    font-size: var(--numero-size) !important;
+}
+
+.contador .tiempo small {
+    font-size: var(--etiqueta-size) !important;
+}
+
+@media screen and (max-width: 400px) {
+    .contador {
+        --numero-size: 70px;
+        --etiqueta-size: 12px;
+        gap: 10px;
+    }
+}/* ========================================= */
+/* CONFIGURACIÓN DEFINITIVA - INVITACIÓN UMA */
+/* ========================================= */
+
+/* CONTADOR REGRESIVO */
+
+.contador {
+    left: 10.5%;
+    top: 66.9507%;
+    transform: none;
+    --numero-size: 100px;
+    --etiqueta-size: 18px;
+}
+
+/* GOOGLE MAPS */
+
+.boton-maps {
+    left: 13.1979%;
+    top: 73.1631%;
+    width: 74%;
+    height: 9%;
+}
+
+/* CONFIRMACIÓN POR WHATSAPP */
+
+.boton-whatsapp {
+    left: 12.7778%;
+    top: 60.3299%;
+    width: 75%;
+    height: 9.5%;
+}
+
+/* SUBIR FOTOS */
+
+.boton-album-subir {
+    left: 12.4653%;
+    top: 59.98%;
+    width: 75%;
+    height: 8.5%;
+}
+
+/* GALERÍA DE RECUERDOS */
+
+.boton-album-galeria {
+    left: 13.4201%;
+    top: 71.808%;
+    width: 74%;
+    height: 9.5%;
+}
+
+/* COPIAR ALIAS */
+
+.boton-alias {
+    left: 13.4444%;
+    top: 66.1433%;
+    width: 73%;
+    height: 8%;
+}
+
+/* PINTEREST */
+
+.boton-pinterest {
+    left: 13.6667%;
+    top: 76.3756%;
+    width: 74%;
+    height: 8%;
+}
+
+/* CONTADOR ADAPTADO A CELULARES */
+
+@media screen and (max-width: 500px) {
+    .contador {
+        left: 10.5%;
+        top: 66.9507%;
+        transform: none;
+        --numero-size: 20vw;
+        --etiqueta-size: 3.6vw;
+        gap: 2.8vw;
+    }
+}

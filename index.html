@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uma - Mis XV años</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="invitacion">
+
+        <!-- PORTADA -->
+
+        <section class="pantalla portada">
+            <img src="assets/portada.png" alt="Portada de la invitación">
+
+            <div class="flechas">
+                <span></span>
+                <span></span>
+            </div>
+
+            <div class="polvo-union">
+                <img src="./assets/polvo-hadas.png" alt="" class="textura-hadas">
+            </div>
+        </section>
+
+        <!-- BIENVENIDA Y CONTADOR -->
+
+        <section class="pantalla bienvenida">
+            <img src="assets/bienvenidos.png" alt="Bienvenidos">
+
+            <div id="contador" class="contador">
+
+                <div class="tiempo">
+                    <span id="dias">00</span>
+                    <small>DÍAS</small>
+                </div>
+
+                <div class="tiempo">
+                    <span id="horas">00</span>
+                    <small>HORAS</small>
+                </div>
+
+                <div class="tiempo">
+                    <span id="minutos">00</span>
+                    <small>MIN</small>
+                </div>
+
+                <div class="tiempo">
+                    <span id="segundos">00</span>
+                    <small>SEG</small>
+                </div>
+
+            </div>
+
+            <div class="flechas">
+                <span></span>
+                <span></span>
+            </div>
+
+            <div class="polvo-union">
+                <img src="./assets/polvo-hadas.png" alt="" class="textura-hadas">
+            </div>
+        </section>
+
+        <!-- INFORMACIÓN -->
+
+        <section class="pantalla informacion">
+            <img src="assets/informacion.png" alt="Información del evento">
+
+            <div class="flechas">
+                <span></span>
+                <span></span>
+            </div>
+
+            <div class="polvo-union">
+                <img src="./assets/polvo-hadas.png" alt="" class="textura-hadas">
+            </div>
+        </section>
+
+        <!-- UBICACIÓN -->
+
+        <section class="pantalla ubicacion">
+            <img src="assets/ubicacion.png" alt="Ubicación">
+
+            <a
+                href="https://maps.app.goo.gl/dsm692vZSJ2Ay6Mn9"
+                class="boton-maps"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Cómo llegar"
+            ></a>
+
+            <div class="flechas">
+                <span></span>
+                <span></span>
+            </div>
+
+            <div class="polvo-union">
+                <img src="./assets/polvo-hadas.png" alt="" class="textura-hadas">
+            </div>
+        </section>
+
+        <!-- CONFIRMACIÓN DE ASISTENCIA -->
+
+        <section class="pantalla confirmacion">
+            <img src="assets/confirmacion.png" alt="Confirmación">
+
+            <a
+                href="https://wa.me/5491123680582?text=%C2%A1Hola%21%20%F0%9F%92%9C%20Quiero%20confirmar%20mi%20asistencia%20a%20los%20XV%20de%20Uma%20el%2023%20de%20enero%20de%202027.%20%F0%9F%A6%8B%E2%9C%A8%0A%0ANombre%20o%20nombres%20de%20quienes%20asistiremos%3A%20__________%0A%0A%C2%A1Muchas%20gracias%20por%20la%20invitaci%C3%B3n%21"
+                class="boton-whatsapp"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Confirmar asistencia por WhatsApp"
+            ></a>
+
+            <div class="flechas">
+                <span></span>
+                <span></span>
+            </div>
+
+            <div class="polvo-union">
+                <img src="./assets/polvo-hadas.png" alt="" class="textura-hadas">
+            </div>
+        </section>
+
+        <!-- ÁLBUM DE RECUERDOS -->
+
+        <section class="pantalla recuerdos">
+            <img src="assets/recuerdos.png" alt="Recuerdos">
+
+            <a
+                href="https://photos.app.goo.gl/K38CnQeMLubdpWM9A"
+                class="boton-album-subir"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Subir tus fotos de la fiesta"
+            ></a>
+
+            <a
+                href="https://photos.app.goo.gl/K38CnQeMLubdpWM9A"
+                class="boton-album-galeria"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Galería de recuerdos"
+            ></a>
+
+            <div class="flechas">
+                <span></span>
+                <span></span>
+            </div>
+
+            <div class="polvo-union">
+                <img src="./assets/polvo-hadas.png" alt="" class="textura-hadas">
+            </div>
+        </section>
+
+        <!-- REGALOS -->
+
+        <section class="pantalla regalos">
+            <img src="assets/regalos.png" alt="Regalos">
+
+            <button
+                type="button"
+                id="copiarAlias"
+                class="boton-alias"
+                data-alias="umabrez.mp"
+                aria-label="Copiar alias"
+            ></button>
+
+            <a
+                href="https://pin.it/1XQlkCPXZ"
+                class="boton-pinterest"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Ver ideas de regalos en Pinterest"
+            ></a>
+
+            <div
+                id="mensajeAlias"
+                class="mensaje-alias"
+                role="status"
+            ></div>
+
+            <div class="flechas">
+                <span></span>
+                <span></span>
+            </div>
+
+            <div class="polvo-union">
+                <img src="./assets/polvo-hadas.png" alt="" class="textura-hadas">
+            </div>
+        </section>
+
+        <!-- AGRADECIMIENTO -->
+
+        <section class="pantalla gracias">
+            <img src="assets/gracias.png" alt="Agradecimiento">
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
+
